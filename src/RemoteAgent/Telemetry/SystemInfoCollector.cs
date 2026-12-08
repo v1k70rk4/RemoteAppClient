@@ -88,7 +88,7 @@ public sealed class SystemInfoCollector(IOptions<AgentOptions> options, TunnelSt
     }
 
     /// <summary>TightVNC version from the tvnserver.exe file version resolved from the service ImagePath.</summary>
-    private static string? VncVersion()
+    internal static string? VncVersion()
     {
         try
         {

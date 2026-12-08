@@ -24,7 +24,7 @@ A watcher checks the server's own health every minute - disk, database, the bast
 
 ## Verbose logging on a device
 
-A device that misbehaves is put into **verbose logging for 24 hours** from its menu: the agent's file log (`C:\ProgramData\RemoteAgent\logs`) goes to debug level without a restart, TightVNC writes its own detailed log (`C:\ProgramData\TightVNC`), and both are downloadable with the file manager. The level falls back by itself when the day is over.
+A device that misbehaves is put into **verbose logging for 24 hours** from its menu: the agent's file log (`C:\ProgramData\RemoteAgent\logs`) goes to debug level without a restart, TightVNC writes its own detailed log (`C:\ProgramData\TightVNC2-Logs\Service` from TightVNC 2.8.91, `C:\ProgramData\TightVNC` before), and both are downloadable with the file manager. The level falls back by itself when the day is over.
 
 The agent's event log (Windows *Application* log, source `RemoteAgent`) carries the warnings at all times: tunnel starts with their timing split (launch, resolve, connect, authenticate), ssh's own messages, the VNC watchdog's findings, the updater's incidents.
 

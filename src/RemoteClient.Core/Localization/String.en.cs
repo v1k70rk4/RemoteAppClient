@@ -352,7 +352,7 @@ public static partial class Strings
         [nameof(DevicesView_WakeWaitTimedOut)] = "The device did not wake up within 30 minutes; the connection was withdrawn.",
         [nameof(DevicesView_DiagOn24)] = "Verbose log for 24 hours",
         [nameof(DevicesView_DiagOff)] = "Verbose log off",
-        [nameof(DevicesView_DiagEnabled)] = "Verbose logging on for {0} hours. Agent: C:\\ProgramData\\RemoteAgent\\logs, TightVNC: C:\\ProgramData\\TightVNC - download them with the file transfer.",
+        [nameof(DevicesView_DiagEnabled)] = "Verbose logging on for {0} hours. Agent: C:\\ProgramData\\RemoteAgent\\logs, TightVNC: C:\\ProgramData\\TightVNC2-Logs\\Service (before 2.8.91: C:\\ProgramData\\TightVNC) - download them with the file transfer.",
         [nameof(DevicesView_DiagDisabled)] = "Verbose logging switched off.",
         [nameof(DevicesView_DiagAgentTooOld)] = "This needs agent 2.2.7.0 or newer; this device runs {0}.",
         [nameof(DevicesView_Rekey)] = "New device key (TPM)",

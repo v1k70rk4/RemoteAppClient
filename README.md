@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white" alt=".NET 10">
   <img src="https://img.shields.io/badge/agent-Windows-0078D6?logo=windows&logoColor=white" alt="Windows agent">
   <img src="https://img.shields.io/badge/server-Linux-FCC624?logo=linux&logoColor=black" alt="Linux server">
-  <img src="https://img.shields.io/badge/version-3.1.0-2ea44f" alt="version 3.1.0">
+  <img src="https://img.shields.io/badge/version-3.2.0-2ea44f" alt="version 3.2.0">
   <img src="https://img.shields.io/badge/UI-MaterialSkin-7E57C2" alt="MaterialSkin">
   <a href="https://v1k70rk4.github.io/RemoteAppClient/"><img src="https://img.shields.io/badge/website-v1k70rk4.github.io-41bdf5?logo=github" alt="website"></a>
   <a href="https://ko-fi.com/v1k70rk4"><img src="https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=ko-fi&logoColor=white" alt="Support on Ko-fi"></a>
@@ -40,7 +40,7 @@ Use this only on systems you own or are explicitly authorized to administer.
 
 ## Contents
 
-- [What's New in 3.1.0](#whats-new-in-310)
+- [What's New in 3.2.0](#whats-new-in-320)
 - [Changelog](CHANGELOG.md)
 - [What It Does](#what-it-does)
 - [Architecture](#architecture)
@@ -58,28 +58,23 @@ Use this only on systems you own or are explicitly authorized to administer.
 
 ---
 
-## What's New in 3.1.0
+## What's New in 3.2.0
 
-**Session passwords, bastion listen rights, device-bound commands, and a console that keeps up.** Every
-component **3.1.0.0**; no schema change. The full list is in the [changelog](CHANGELOG.md#whats-new-in-310).
+**File copies that survive a dropped link, TightVNC 2.8.91, and .NET 10.0.16.** Every component **3.2.0.0**; no
+schema change. The full list is in the [changelog](CHANGELOG.md#whats-new-in-320).
 
-- **The VNC password belongs to the session.** The server chooses it at open-tunnel, the agent sets it on its
-  VNC server before the tunnel comes up, and the operator gets it only once the device has let the request in;
-  it is kept for an hour and not rotated under a running session. An older agent keeps its standing password.
-- **A device may listen on the bastion only when an operator has just asked**, and only on its own two ports:
-  the server writes a grant at every open-tunnel and the bastion's sshd goes by it (`deploy/steps/05-bastion.sh`,
-  observe mode first). A file session brings up the file port alone.
-- **Commands are device-bound only** - the agent refuses the unbound signature form; enrollment files are no
-  longer trusted by their names; locking file transfer at the device ends a running session.
-- **Rollouts that take**: the agent queues a rollout's packages and runs them in order (its own last), waits a
-  minute before a download, and a paused update is tried again after six hours; a sleeping device's answer
-  reaches the console under the nonce it was given.
-- **Console**: the stat cards filter the list, a name that is in the fleet twice is numbered, the file manager
-  sorts by any column, the console reconnects after sleep, Enter in the search box no longer signs in again, and
-  every tooltip lives ten seconds at most.
-- **Server housekeeping**: a device's sign-in lock runs out after an hour, the "unattended" switch is gone, the
-  package store keeps the current and previous package only, the update helper writes its result through a
-  root-only copy (rerun `10-selfupdate`), MySqlConnector 2.6.2 (GHSA-473q-m89c-ghf8), .NET 10.0.14.
+- **A file copy rides out a dropped tunnel.** The file window reopens its session by itself (four tries, while
+  the device is online) and restarts the interrupted file; a file that cannot be read is counted and skipped
+  instead of ending the copy, and a failed download never touches what was already on disk. A refused port
+  forward no longer takes the other forwards of the console with it.
+- **Speed and time left** under the copy bar, over the last three seconds.
+- **Long sessions are not cut at 30 minutes**: the agent's idle timeout counts a live VNC or file connection as
+  activity.
+- **TightVNC 2.8.91** fixes the secure-desktop crash (R6025) and a hang that needed a service restart. It keeps its
+  own log in `C:\ProgramData\TightVNC2-Logs\Service`, rotated by itself; the agent leaves that folder to it.
+- **Authenticator setup no longer expires** for a slow new user: the pending secret is kept across sign-ins and
+  the first confirmation takes a code about a minute old.
+- **Dependencies**: .NET 10.0.16, MySqlConnector 3.0.0, QRCoder 1.9.0, Avalonia 12.2.1.
 
 ---
 

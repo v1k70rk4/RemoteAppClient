@@ -278,29 +278,35 @@ public static class VncProvisioner
         key.SetValue("RunControlInterface", 0, RegistryValueKind.DWord);   // nincs tálcaikon/vezérlőfelület a munkamenetekben
         // TightVNC's own log: errors and warnings always, detailed while the "diag" switch is on (the level is
         // part of the hardening, so flipping the switch re-hardens and restarts tvnserver within a tick), and
-        // in the all-users folder so it is one known path on every device: C:\ProgramData\TightVNC\.
+        // in the all-users folder so it is one known path on every device (see TightVncLog for where).
         key.SetValue("LogLevel", RemoteAgent.Diagnostics.DiagMode.TightVncLogLevel, RegistryValueKind.DWord);
         key.SetValue("SaveLogToAllUsersPath", 1, RegistryValueKind.DWord);
         key.SetValue("Password", encryptedPassword, RegistryValueKind.Binary);
     }
 
+    /// <summary>True when the installed TightVNC keeps its own log (2.8.91 and later, see <see cref="TightVncLog"/>).</summary>
+    public static bool InstalledKeepsOwnLog => TightVncLog.KeepsOwnLog(RemoteAgent.Telemetry.SystemInfoCollector.VncVersion());
+
     /// <summary>Where TightVNC writes its log with SaveLogToAllUsersPath on.</summary>
-    public static string LogDirectory => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "TightVNC");
+    public static string LogDirectory => TightVncLog.Directory(InstalledKeepsOwnLog);
 
     // 'net' is synchronous and waits for stop/start; 'sc stop; sc start' can race.
     private static void RestartService(string service)
     {
         RunNet("stop", service);   // non-running service returns an error; ignore it
-        RotateLogs();              // while the files are closed; TightVNC never rotates them itself
+        RotateLogs();              // while the files are closed
         RunNet("start", service);
     }
 
-    /// <summary>Keeps TightVNC's log files from growing without bound: a file past 5 MB becomes ".1", replacing the previous one.</summary>
+    /// <summary>
+    /// Keeps an older TightVNC's log files from growing without bound: a file past 5 MB becomes ".1", replacing
+    /// the previous one. From 2.8.91 TightVNC rotates its own log at every start, and its folder is left to it.
+    /// </summary>
     private static void RotateLogs()
     {
         try
         {
-            if (!Directory.Exists(LogDirectory)) return;
+            if (InstalledKeepsOwnLog || !Directory.Exists(LogDirectory)) return;
             foreach (var f in Directory.EnumerateFiles(LogDirectory, "*.log"))
                 if (new FileInfo(f).Length > 5L * 1024 * 1024) File.Move(f, f + ".1", overwrite: true);
         }
