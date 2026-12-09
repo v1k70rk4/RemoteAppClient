@@ -6,8 +6,11 @@ the time of that release; the GitHub release pages carry the same text together 
 ## What's New in 3.2.0
 
 **File copies that survive a dropped link, TightVNC 2.8.91, and .NET 10.0.16.** Every component **3.2.0.0**; no
-schema change. Upgrade order: server, then the agent, then the `vnc` package (a 3.1 agent with TightVNC 2.8.91
-keeps working, it only keeps looking after the old, empty log folder).
+schema change. Update the server first; the agent and the `vnc` package work in either order. When both are on
+a channel, the server offers `vnc` first, so a device that comes online then gets TightVNC 2.8.91 before the new
+agent - which is fine: a 3.1 agent with 2.8.91 keeps working and only keeps re-creating the old, empty log folder
+until it is updated. To have the agent first anyway, put the `agent` package on the channel, and the `vnc`
+package once the devices report 3.2.0.
 - A file copy rides out a dropped tunnel. When the session is lost (no connection, a transfer cut midway, or 403
   because the device cleared its file tokens with the tunnel) the file window opens a new session - tunnel,
   forward, token - and goes on: up to four tries, 3, 10, 20 and 30 seconds apart, only while the device is
@@ -19,8 +22,9 @@ keeps working, it only keeps looking after the old, empty log folder).
 - A download is written to a side file next to the target and put in place only when complete, so a failed one
   leaves whatever was there. A failed upload no longer deletes the file on the device either (it used to, which
   lost the original on an overwrite).
-- Navigating, deleting, renaming and making a folder reconnect once after a lost session and ask to try again;
-  they are not replayed, since whether they ran is not known. A second copy while one runs is refused.
+- Opening a folder on the device after a lost session reconnects once and lists it again by itself. Deleting,
+  renaming and making a folder reconnect once and ask to try again; they are not replayed, since whether they
+  ran is not known. A second copy while one runs is refused.
 - A port forward the agent refuses no longer closes the console's broker pipe, which dropped every other
   forward with it - a running copy included.
 - The copy bar shows size, speed over the last three seconds (a stall shows as zero) and time left, refreshed
