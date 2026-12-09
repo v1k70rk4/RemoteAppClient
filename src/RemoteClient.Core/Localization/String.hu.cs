@@ -352,7 +352,7 @@ public static partial class Strings
         [nameof(DevicesView_WakeWaitTimedOut)] = "A gép 30 percen belül nem ébredt fel; a csatlakozás visszavonva.",
         [nameof(DevicesView_DiagOn24)] = "Részletes napló 24 órára",
         [nameof(DevicesView_DiagOff)] = "Részletes napló ki",
-        [nameof(DevicesView_DiagEnabled)] = "Részletes napló bekapcsolva {0} órára. Agent: C:\\ProgramData\\RemoteAgent\\logs, TightVNC: C:\\ProgramData\\TightVNC — fájlátvitellel letölthető.",
+        [nameof(DevicesView_DiagEnabled)] = "Részletes napló bekapcsolva {0} órára. Agent: C:\\ProgramData\\RemoteAgent\\logs, TightVNC: C:\\ProgramData\\TightVNC2-Logs\\Service (2.8.91 előtt C:\\ProgramData\\TightVNC) — fájlátvitellel letölthető.",
         [nameof(DevicesView_DiagDisabled)] = "Részletes napló kikapcsolva.",
         [nameof(DevicesView_DiagAgentTooOld)] = "Ehhez legalább 2.2.7.0-s agent kell; ezen a gépen {0} fut.",
         [nameof(DevicesView_Rekey)] = "Új eszközkulcs (TPM)",

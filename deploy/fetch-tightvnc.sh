@@ -7,15 +7,15 @@
 # Since the agent uses it as a separate process (msiexec), the own code is aggregation.
 set -euo pipefail
 
-VERSION="2.8.90"
+VERSION="2.8.91"
 OUT_DIR="${1:-third_party/tightvnc}"
 BASE="https://www.tightvnc.com/download/${VERSION}"
 MSI_NAME="tightvnc-${VERSION}-gpl-setup-64bit.msi"
 SRC_NAME="tightvnc-${VERSION}-src-gpl.zip"
 
 # Pinned SHA-256 (downloaded over HTTPS; size matches the official site).
-MSI_SHA256="9693cb4cdc2e7e482e8e3f5890415b57ef87de3369fa5c337db516218a1170ce"
-SRC_SHA256="f3f76393a5865e1f1919c78c3eb43b9c937cf738927c2bfc920ecbd3913b061c"
+MSI_SHA256="1e62d0c6a61ea0cbe8427c1ed4a926e84c53b0da85bf97056bd2261a88ac8bf8"
+SRC_SHA256="08aca9161675f081856a34dd4f217cf547e861c0865ca3560ec367c1b968932c"
 
 mkdir -p "$OUT_DIR"
 echo "[tightvnc] downloading: TightVNC $VERSION"

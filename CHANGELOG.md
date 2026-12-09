@@ -3,6 +3,50 @@
 Release notes for RemoteAppClient, newest first. Each section is what the README's "What's New" said at
 the time of that release; the GitHub release pages carry the same text together with the artifacts.
 
+## What's New in 3.2.0
+
+**File copies that survive a dropped link, TightVNC 2.8.91, and .NET 10.0.16.** Every component **3.2.0.0**; no
+schema change. Update the server first; the agent and the `vnc` package work in either order. When both are on
+a channel, the server offers `vnc` first, so a device that comes online then gets TightVNC 2.8.91 before the new
+agent - which is fine: a 3.1 agent with 2.8.91 keeps working and only keeps re-creating the old, empty log folder
+until it is updated. To have the agent first anyway, put the `agent` package on the channel, and the `vnc`
+package once the devices report 3.2.0.
+- A file copy rides out a dropped tunnel. When the session is lost (no connection, a transfer cut midway, or 403
+  because the device cleared its file tokens with the tunnel) the file window opens a new session - tunnel,
+  forward, token - and goes on: up to four tries, 3, 10, 20 and 30 seconds apart, only while the device is
+  online. The interrupted file starts again; folder listings and creation are retried too. Before this the
+  window had no way back and had to be closed and opened again.
+- An error about one file (locked, denied, missing, a folder nested too deep) is counted and the copy goes on
+  with the rest; the end message gives the count and the last error. One locked file used to stop the whole
+  selection.
+- A download is written to a side file next to the target and put in place only when complete, so a failed one
+  leaves whatever was there. A failed upload no longer deletes the file on the device either (it used to, which
+  lost the original on an overwrite).
+- Opening a folder on the device after a lost session reconnects once and lists it again by itself. Deleting,
+  renaming and making a folder reconnect once and ask to try again; they are not replayed, since whether they
+  ran is not known. A second copy while one runs is refused.
+- A port forward the agent refuses no longer closes the console's broker pipe, which dropped every other
+  forward with it - a running copy included.
+- The copy bar shows size, speed over the last three seconds (a stall shows as zero) and time left, refreshed
+  four times a second, readable in the dark theme too.
+- The agent's 30-minute idle timeout counts an established loopback connection to the VNC server or the file
+  service as activity, so a long copy or VNC session is not cut while in use. A VNC viewer left open now keeps
+  the session (and the device awake) until it is closed.
+- TightVNC 2.8.91: fixes the R6025 crash when switching to the secure desktop (UAC, Ctrl+Alt+Del), a hang after
+  which the desktop could only be shared again by restarting the service, and several viewer and file-transfer
+  issues. It keeps its own service log in `C:\ProgramData\TightVNC2-Logs\Service` (a protected folder it makes
+  itself, rotated at every start, five copies), and its installer removes the old `C:\ProgramData\TightVNC`. With
+  2.8.91 or later installed the agent no longer makes, secures or rotates the old folder; with an older TightVNC
+  it does as before. The console's verbose-logging message names both places.
+- Setting up an authenticator no longer "expires" for a slow new user: while it is not confirmed, a sign-in
+  hands out the secret already on record instead of a new one, and the first confirmation takes a code about a
+  minute old (sign-in keeps the tighter window). A refused code says so in plain words, and a password change
+  that went through is not attempted twice.
+- .NET 10.0.16 (`Microsoft.Extensions.Hosting`, `System.ServiceProcess.ServiceController`,
+  `System.Security.Cryptography.ProtectedData`), MySqlConnector 3.0.0, QRCoder 1.9.0, Avalonia 12.2.1.
+- The project has a website: https://v1k70rk4.github.io/RemoteAppClient/ (MkDocs Material, GitHub Pages);
+  `deploy/KEYS.md` describes the current release only.
+
 ## What's New in 3.1.0
 
 **Session passwords, bastion listen rights, device-bound commands, and a console that keeps up.** Every

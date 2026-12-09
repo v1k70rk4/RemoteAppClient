@@ -79,7 +79,11 @@ RemoteAgent.Diagnostics.DiagMode.Configure(dataDir);
 // Both folders are secured before anything in them is read: SYSTEM and Administrators only, and whatever
 // someone else put inside is removed (see Security.DataDirectorySecurity). A console run without rights
 // simply gets a failed result, logged once the host is up.
-var securedFolders = new[] { dataDir, RemoteAgent.Security.DataDirectorySecurity.TightVncDataDirectory }
+// TightVNC's old log folder only while the installed TightVNC still logs there: from 2.8.91 it keeps (and secures)
+// its own, and its installer removes the old folder, which the agent would otherwise make again at every start.
+var securedFolders = (RemoteAgent.Vnc.VncProvisioner.InstalledKeepsOwnLog
+        ? new[] { dataDir }
+        : new[] { dataDir, RemoteAgent.Security.DataDirectorySecurity.TightVncDataDirectory })
     .Select(d => (Folder: d, Result: RemoteAgent.Security.DataDirectorySecurity.Secure(d)))
     .ToArray();
 ((IConfigurationBuilder)builder.Configuration).Add(new RemoteAgent.Diagnostics.DiagConfigurationSource());
