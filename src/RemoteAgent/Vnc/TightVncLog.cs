@@ -7,7 +7,8 @@ namespace RemoteAgent.Vnc;
 /// made and secured the folder and kept the files from growing. From 2.8.91 TightVNC keeps its own: the service log
 /// is <c>%ProgramData%\TightVNC2-Logs\Service\tvnserver.log</c> in folders it creates with a protected ACL and checks
 /// the owner of, it rotates the file at every start (five copies, <c>tvnserver.1.log</c> …), and its installer
-/// removes the old folder. The agent then leaves both alone: re-creating the old folder would only undo that.
+/// removes the old logs. The agent then leaves the new folder alone, no longer makes the old one, and removes the
+/// old one once it is empty (the installer leaves the empty folder behind).
 /// </summary>
 public static class TightVncLog
 {
@@ -22,4 +23,22 @@ public static class TightVncLog
     public static string Directory(bool ownLog) =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
             ownLog ? Path.Combine("TightVNC2-Logs", "Service") : "TightVNC");
+
+    /// <summary>
+    /// Removes the old log folder when it is a real, empty folder. True when there is nothing more to do: it is
+    /// gone or was never there. A folder that still holds anything, or a link in its place, is left as it is.
+    /// </summary>
+    public static bool RemoveEmptyLegacyFolder(string folder)
+    {
+        try
+        {
+            var dir = new DirectoryInfo(folder);
+            if (!dir.Exists) return true;
+            if (dir.Attributes.HasFlag(FileAttributes.ReparsePoint)) return false;   // not a folder of ours
+            if (dir.EnumerateFileSystemInfos().Any()) return false;
+            dir.Delete(recursive: false);   // fails rather than takes anything that appeared meanwhile
+            return true;
+        }
+        catch { return false; }
+    }
 }
