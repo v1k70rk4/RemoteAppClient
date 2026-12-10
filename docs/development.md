@@ -7,7 +7,8 @@ description: Building RemoteAppClient - the .NET 10 solution, build.ps1 and its 
 
 ## Requirements
 
-- The .NET 10 SDK.
+- The .NET 10 SDK. `global.json` pins it (the newest 10.0 feature band installed), so a newer major SDK installed
+  alongside is not used: it would build against an older .NET 10 servicing runtime than the 10.0 SDK knows.
 - Windows for the Windows projects (agent, updater, console, Lite); Linux or Windows for the server.
 - `wixl` on the server when it builds MSI packages; `osslsigncode` only when MSI signing is configured.
 
