@@ -35,9 +35,10 @@ package once the devices report 3.2.0.
 - TightVNC 2.8.91: fixes the R6025 crash when switching to the secure desktop (UAC, Ctrl+Alt+Del), a hang after
   which the desktop could only be shared again by restarting the service, and several viewer and file-transfer
   issues. It keeps its own service log in `C:\ProgramData\TightVNC2-Logs\Service` (a protected folder it makes
-  itself, rotated at every start, five copies), and its installer removes the old `C:\ProgramData\TightVNC`. With
-  2.8.91 or later installed the agent no longer makes, secures or rotates the old folder; with an older TightVNC
-  it does as before. The console's verbose-logging message names both places.
+  itself, rotated at every start, five copies), and its installer removes the old logs in `C:\ProgramData\TightVNC`
+  but leaves the empty folder. With 2.8.91 or later installed the agent no longer makes, secures or rotates the
+  old folder, and removes it once it is empty (a folder that still holds anything, or a link in its place, is
+  left alone); with an older TightVNC it does as before. The console's verbose-logging message names both places.
 - Setting up an authenticator no longer "expires" for a slow new user: while it is not confirmed, a sign-in
   hands out the secret already on record instead of a new one, and the first confirmation takes a code about a
   minute old (sign-in keeps the tighter window). A refused code says so in plain words, and a password change

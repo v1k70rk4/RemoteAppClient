@@ -74,8 +74,15 @@ public static class VncProvisioner
     /// </summary>
     private static bool _viewerRepairTried;
 
+    private static bool _legacyLogFolderDone;
+
     public static async Task EnsureHealthyAsync(string password, string msiPath)
     {
+        // Once TightVNC keeps its own log (2.8.91, installed or updated while the agent runs), the old folder its
+        // installer emptied goes too; checked on each tick until that is done.
+        if (!_legacyLogFolderDone && InstalledKeepsOwnLog)
+            _legacyLogFolderDone = TightVncLog.RemoveEmptyLegacyFolder(TightVncLog.Directory(ownLog: false));
+
         if (!ServiceExists())
         {
             await EnsureInstalledAsync(msiPath);
